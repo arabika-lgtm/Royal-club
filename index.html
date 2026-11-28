@@ -7,6 +7,15 @@
 <title>ROYAL CLUB</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://fymtbxrjilgsdmjbcmbd.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_5ly-gWKLgDPb24-K99-t2g_wsb7KEPR';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+ </script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif;padding:18px 16px 90px}
