@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROYAL CLUB</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080808;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+header{
+ text-align:center;
+ padding:25px 0;
+}
+.logo{
+ color:#d4af37;
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:4px;
+}
+.subtitle{color:#777;font-size:12px}
+.balance{
+ background:linear-gradient(135deg,#242016,#090909);
+ border:1px solid #80651e;
+ border-radius:18px;
+ padding:25px;
+ margin:20px 0;
+ text-align:center;
+}
+.balance small{color:#aaa}
+.amount{
+ font-size:34px;
+ color:#e4c15b;
+ font-weight:bold;
+ margin:12px;
+}
+.section-title{
+ color:#d4af37;
+ margin:25px 0 15px;
+}
+.games{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.game{
+ background:#171717;
+ border:1px solid #333;
+ border-radius:16px;
+ padding:24px 10px;
+ text-align:center;
+ cursor:pointer;
+}
+.game span{font-size:30px}
+.game h3{margin:12px 0 5px}
+.game p{color:#888;font-size:12px}
+button{
+ background:#d4af37;
+ color:#080808;
+ border:0;
+ border-radius:10px;
+ padding:14px;
+ font-weight:bold;
+ width:100%;
+ margin-top:12px;
+ cursor:pointer;
+}
+.card{
+ background:#151515;
+ padding:18px;
+ border-radius:15px;
+ margin-top:12px;
+}
+footer{
+ display:flex;
+ justify-content:space-around;
+ padding:25px 0;
+ color:#aaa;
+ font-size:12px;
+}
+footer a{color:#d4af37;text-decoration:none}
+#notice{color:#d4af37;text-align:center;margin-top:15px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ROYAL CLUB</div>
+ <div class="subtitle">VIRTUAL GAME CLUB</div>
+</header>
+
+<div class="balance">
+ <small>ТВОЙ ИГРОВОЙ БАЛАНС</small>
+ <div class="amount" id="balance">1000</div>
+ <small>ВИРТУАЛЬНЫХ ФИШЕК</small>
+</div>
+
+<button onclick="bonus()">ПОЛУЧИТЬ ЕЖЕДНЕВНЫЙ БОНУС</button>
+
+<h3 class="section-title">ИГРЫ</h3>
+
+<div class="games">
+ <div class="game" onclick="play('Рулетка')">
+  <span>🎡</span>
+  <h3>Рулетка</h3>
+  <p>Игровая рулетка</p>
+ </div>
+ <div class="game" onclick="play('Слоты')">
+  <span>🎰</span>
+  <h3>Слоты</h3>
+  <p>Игровые барабаны</p>
+ </div>
+</div>
+
+<div class="card">
+ <h3>👑 ROYAL PROFILE</h3>
+ <p>Игрок: <span id="username">Гость</span></p>
+ <p>Статус: Участник</p>
+</div>
+
+<div id="notice"></div>
+
+<footer>
+ <a href="#" onclick="home()">Главная</a>
+ <a href="#" onclick="historyPage()">История</a>
+ <a href="#" onclick="profile()">Профиль</a>
+</footer>
+
+<script>
+let balance=1000;
+let lastBonus=localStorage.getItem('royalBonus');
+let history=[];
+
+function update(){
+ document.getElementById('balance').textContent=balance;
+}
+function bonus(){
+ let today=new Date().toDateString();
+ if(lastBonus===today){
+  notice('Бонус уже получен сегодня');
+  return;
+ }
+ balance+=100;
+ lastBonus=today;
+ localStorage.setItem('royalBonus',today);
+ update();
+ notice('+100 бесплатных фишек!');
+}
+function play(name){
+ notice(name+' скоро появится!');
+}
+function notice(text){
+ document.getElementById('notice').textContent=text;
+}
+function home(){notice('Добро пожаловать в ROYAL CLUB');}
+function historyPage(){notice('История пока пуста');}
+function profile(){notice('Профиль игрока');}
+
+const tg=window.Telegram?.WebApp;
+if(tg){
+ tg.ready();
+ tg.expand();
+ if(tg.initDataUnsafe?.user){
+  document.getElementById('username').textContent=
+   tg.initDataUnsafe.user.first_name;
+ }
+}
+</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</body>
+</html>
