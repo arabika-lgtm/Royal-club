@@ -9,7 +9,16 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<script>
+const tg = window.Telegram.WebApp;
 
+tg.ready();
+tg.expand();
+
+const user = tg.initDataUnsafe?.user;
+
+console.log("Telegram user:", user);
+</script>
   <header>
     <div class="logo">ROYAL-CLUB</div>
     <div class="profile">👤 Профиль</div>
