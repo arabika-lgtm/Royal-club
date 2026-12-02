@@ -1,0 +1,110 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b0c0f;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.profile {
+  background: #191b20;
+  padding: 11px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.balance {
+  background: linear-gradient(135deg, #20232a, #111216);
+  border: 1px solid #30333b;
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 35px;
+}
+
+.balance p {
+  color: #9297a3;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.balance h1 {
+  font-size: 36px;
+  margin: 15px 0 8px;
+}
+
+.subtitle {
+  color: #858995;
+  font-size: 12px;
+}
+
+h2 {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+button {
+  background: #191b20;
+  border: 1px solid #2c2f37;
+  border-radius: 17px;
+  color: white;
+  padding: 22px 12px;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.games button span {
+  display: block;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+#game {
+  background: #15171c;
+  border: 1px solid #292c34;
+  border-radius: 18px;
+  padding: 22px;
+  margin-top: 25px;
+  text-align: center;
+  color: #a4a8b2;
+}
+
+.payments {
+  margin-top: 35px;
+}
+
+.payments button {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  font-size: 15px;
+  padding: 18px;
+}
