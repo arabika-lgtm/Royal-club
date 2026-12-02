@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VEXORA</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">VEXORA</div>
+    <div class="profile">👤 Профиль</div>
+  </header>
+
+  <main>
+    <section class="balance">
+      <p>ВАШ БАЛАНС</p>
+      <h1>⭐ <span id="balance">1000</span></h1>
+      <span class="subtitle">Демо-баланс</span>
+    </section>
+
+    <h2>Игры</h2>
+
+    <section class="games">
+      <button onclick="openGame('color')">
+        🔴
+        <span>Красное / чёрное</span>
+      </button>
+
+      <button onclick="openGame('dice')">
+        🎲
+        <span>Кости</span>
+      </button>
+    </section>
+
+    <section id="game">
+      <p>Выбери игру</p>
+    </section>
+
+    <section class="payments">
+      <h2>Пополнение</h2>
+      <button onclick="alert('Раздел Stars будет подключён позже')">
+        ⭐ Telegram Stars
+      </button>
+      <button onclick="alert('NFT-заявки будут подключены позже')">
+        🎁 NFT-подарок
+      </button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
